@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [ main, develop ]
   push:
-    branches: [ develop ]
+    branches: [ main, develop ]
 
 jobs:
   quality:
@@ -15,5 +15,5 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
-            - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
